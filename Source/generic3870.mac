@@ -1,0 +1,121 @@
+; #################################################################################################
+;
+; Generic MK3870 macros
+;
+; #################################################################################################
+
+
+
+; #################################################################################################
+;
+; Load A from an arbitrary memory location using direct addressing (handles IS as required)
+
+    MACRO   LDA
+    IF ({1}) < $c
+    LR      A, {1}                  ; Load A from memory
+    ELSE
+    LISL    ({1}) & $7              ; Initalise IS without using A
+    LISU    ({1}) >> 3              ;
+    LR      A, (IS)                 ; Load A from memory
+    ENDIF
+    ENDM
+
+
+; #################################################################################################
+;
+; Load A from an arbitrary memory location using direct addressing (handles IS as required)
+
+    MACRO   LDA@
+    LR      IS, A                   ; Move address to IS
+    LR      A, (IS)                 ; Load data from memory
+    ENDM
+
+
+; #################################################################################################
+;
+; Load A with arbitrary value using immediate addressing (handles short values as required)
+
+    MACRO   LDAI
+    IF ({1}) < $10                  ;
+    LIS     ({1})                   ; Load A (short)
+    ELSE                            ;
+    IF ({1}) & $f                   ;
+    LI      ({1})                   ; Load A (long)
+    ELSE                            ;
+    LIS     ({1}) >> 4              ; Load MSN into LSN
+    SL      4                       ; Shift into MSN
+    ENDIF                           ;
+    ENDIF                           ;
+    ENDM
+
+
+; #################################################################################################
+;
+; Isolate the least significant nibble using shifts
+
+    MACRO   LSN
+    SL      4                       ; Shift low nibble into high nibble
+    SR      4                       ; Shift high nibble into low nibble
+    ENDM
+
+
+; #################################################################################################
+;
+; Move the value in one memory address to another using direct addressing via A
+
+    MACRO   MOV
+    LDA     ({2})                   ; Load A from source
+    STA     ({1})                   ; Store A in target
+    ENDM
+
+
+; #################################################################################################
+;
+; Isolate the most significant nibble using shifts
+
+    MACRO   MSN
+    SR      4                       ; Shift high nibble into low nibble
+    SL      4                       ; Shift low nibble into high nibble
+    ENDM
+
+
+; #################################################################################################
+;
+; Store A in arbitrary memory location using direct addressing (handles IS as required)
+
+    MACRO   STA
+    IF ({1}) < $c
+    LR      ({1}), A                ; Store A (fast)
+    ELSE
+    LISL    ({1}) & $7              ; Store A (slow)
+    LISU    ({1}) >> 3              ;
+    LR      (IS), A                 ;
+    ENDIF
+    ENDM
+    
+    
+; #################################################################################################
+;
+; Store a value in an arbitrary memory location using immediate addressing (handles IS as required)
+
+    MACRO   STMI
+    IF ({1}) < $c
+    LDAI    ({2})                   ; Load immediate value
+    LR      ({1}), A                ; Store value
+    ELSE
+    LISL    ({1}) & $7              ; Setup target address
+    LISU    ({1}) >> 3              ;
+    LDAI    ({2})                   ; Load immediate value
+    LR      (IS), A                 ; Store value
+    ENDIF
+    ENDM
+
+
+; #################################################################################################
+;
+; Set sign flags based on value in A
+
+    MACRO   TST
+    COM                             ; Double inversion of A
+    COM                             ; 
+    ENDM

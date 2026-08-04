@@ -1,0 +1,54 @@
+; #################################################################################################
+;
+; Science Fair Microcomputer Trainer Firmware specific macros
+;
+; #################################################################################################
+
+
+
+; #################################################################################################
+;
+; SCANROW - Scan a row of the keypad
+
+    MACRO   SCANROW
+
+    DCI     {2}                     ; Initialise DC to appropriate table entry
+    STMI    tmp0, 7                 ; Set up column count
+    LDAI    {1}                     ; Set up row to scan
+    OUTS    $0                      ; Assert row
+    INS     $4                      ; Read input
+    TST                             ;
+                                    ;
+.loop                               ;
+                                    ;
+    BM      ScanFound               ;
+                                    ;
+    DS      tmp0                    ; Decrement column count
+    SL      1                       ;
+    BNZ     .loop                   ; If there is still data, goto loop
+        
+    ENDM
+
+
+; #################################################################################################
+;
+; SOUNDHI - Toggle sound pin high
+
+    MACRO   SOUNDHI
+
+    LDAI    $1                      ; Toggle the sound pin high
+    OUTS    $5                      ; 
+        
+    ENDM
+
+
+; #################################################################################################
+;
+; SOUNDLO - Toggle sound pin low
+
+    MACRO   SOUNDLO
+
+    CLR                             ; Toggle the sound pin low
+    OUTS    $5                      ; 
+        
+    ENDM

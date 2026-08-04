@@ -1,0 +1,13 @@
+; Science Fair Microcomputer Trainer
+;
+; Program source: synth.asm
+;
+
+A F 8 0 4 B F F 
+0 4 A 0 0 F 0 C 
+4 1 C F F 1 A F 
+2 5 E B B 1 0 F 
+0 C F 1 E A 0 5 
+1 C F F 3 1 F 2 
+5 E B B 1 1 F 2 
+7 

@@ -1,0 +1,11 @@
+; Science Fair Microcomputer Trainer
+;
+; Program source: sf061.asm
+;
+
+A E 8 0 4 A F 4 
+A 0 5 B 1 D E F 
+1 8 1 E D F 1 5 
+6 F 1 F F 0 B 2 
+A E 5 9 1 4 2 F 
+0 B 

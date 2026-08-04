@@ -1,0 +1,7 @@
+; Science Fair Microcomputer Trainer
+;
+; Program source: sf027.asm
+;
+
+A 0 8 0 4 B 1 F 
+0 7 F 0 4 
